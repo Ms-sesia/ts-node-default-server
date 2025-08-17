@@ -1,0 +1,7 @@
+type Mutation {
+  _emptyMutation: Boolean
+}
+
+type Query {
+  _emptyQuery: Boolean
+}
