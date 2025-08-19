@@ -9,7 +9,6 @@ import { expressMiddleware } from "@as-integrations/express5"; // Express v5
 import { ApolloServerPluginDrainHttpServer } from "@apollo/server/plugin/drainHttpServer";
 
 import { corsOptions } from "../corsOptions";
-// import { graphqlUploadMiddleware } from "../upload/graphqlUpload"; // 네가 쓰는 업로드 미들웨어 래퍼로 변경
 import schema from "@/schema/schema";
 import { parseAccessToken } from "../auth/token";
 import { AuthPayload } from "@/types/auth";
@@ -48,7 +47,6 @@ export const createApiRouter = async (httpServer: http.Server) => {
     "/graphql",
     cors(corsOptions),
     helmet({ contentSecurityPolicy: process.env.NODE_ENV === "production" }),
-    // graphqlUploadMiddleware(), // ← 업로드 미들웨어는 json() BEFORE
     json({ limit: "10mb" }),
     expressMiddleware(server, {
       context: async ({ req, res }) => buildContext({ req, res }),
